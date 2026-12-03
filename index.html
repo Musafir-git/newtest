@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>班味浓度检测｜10 题测你被职场腌到第几层</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+  :root{
+    --paper:#EDEADC;
+    --sheet:#FAF8EF;
+    --ink:#16170F;
+    --muted:#75736A;
+    --acid:#D9FF3D;
+    --warn:#D93A1C;
+    --soft:#E4E0CE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:repeating-linear-gradient(0deg,rgba(22,23,15,.05) 0 1px,transparent 1px 30px);
+    color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    letter-spacing:.01em;
+    padding:0 16px 40px;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:740px;margin:0 auto;padding:clamp(22px,5vw,52px) 0;}
+  .sheet{
+    background:var(--sheet);
+    border:2px solid var(--ink);
+    box-shadow:12px 12px 0 rgba(22,23,15,.14);
+    padding:clamp(22px,4.6vw,44px);
+    position:relative;
+    overflow:hidden;
+  }
+  .kicker{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:500;}
+  .rep-no{font-size:11px;letter-spacing:.12em;color:var(--muted);}
+  .head-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:12px;}
+
+  h1{font-size:clamp(32px,7.2vw,54px);line-height:1.12;font-weight:900;letter-spacing:-.015em;margin:20px 0 0;}
+  h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--acid) 58%,var(--acid) 94%,transparent 94%);padding:0 .05em;}
+  .sub{margin-top:16px;font-size:clamp(14.5px,1.9vw,16.5px);color:#3B3B31;line-height:1.8;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0;}
+  .meta span{border:1.5px solid var(--ink);padding:3px 10px;font-size:12px;letter-spacing:.06em;background:#fff;}
+
+  .btn{
+    appearance:none;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--ink);color:#F7F5EA;border:2px solid var(--ink);
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.05em;
+    padding:15px 32px;cursor:pointer;
+    box-shadow:6px 6px 0 var(--acid);
+    transition:transform .14s ease,box-shadow .14s ease;
+  }
+  .btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--acid);}
+  .btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--acid);}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--soft);font-size:15px;padding:13px 26px;}
+  .btn.ghost:hover{background:#fff;box-shadow:2px 2px 0 var(--soft);}
+
+  .note{margin-top:28px;font-size:12px;line-height:1.8;color:var(--muted);border-top:1px dashed rgba(22,23,15,.38);padding-top:14px;}
+
+  /* ===== 答题 ===== */
+  .bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:11px;border-bottom:2px solid var(--ink);}
+  .qno{font-size:12px;letter-spacing:.14em;font-weight:700;}
+  .scenetag{font-size:11px;letter-spacing:.14em;color:var(--muted);}
+  .prog{height:6px;background:var(--soft);margin:0 0 32px;}
+  .prog i{display:block;height:100%;background:var(--ink);transition:width .35s ease;}
+  .q{font-size:clamp(19px,3.4vw,25px);font-weight:700;line-height:1.5;margin:0 0 26px;letter-spacing:-.005em;}
+  .opts{display:grid;gap:11px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+    background:#fff;border:2px solid var(--ink);padding:14px 15px;
+    font-family:inherit;font-size:15px;line-height:1.6;color:var(--ink);
+    cursor:pointer;box-shadow:4px 4px 0 rgba(22,23,15,.1);
+    transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+  }
+  .opt:hover{background:var(--acid);box-shadow:4px 4px 0 var(--ink);}
+  .opt:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);}
+  .opt.picked{background:var(--acid);box-shadow:4px 4px 0 var(--ink);}
+  .opt b{flex:0 0 24px;height:24px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);font-size:12px;font-weight:700;background:var(--soft);}
+  .opt span{flex:1;}
+  .foot{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .back{background:none;border:0;font-family:inherit;font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0;letter-spacing:.04em;}
+  .hint{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.6;}
+
+  /* ===== 结果 ===== */
+  .lv-label{margin-top:28px;font-size:11px;letter-spacing:.22em;color:var(--muted);}
+  .lv-name{font-size:clamp(34px,8.2vw,56px);font-weight:900;line-height:1.15;letter-spacing:-.02em;margin-top:4px;}
+  .lv-name span{background:linear-gradient(transparent 62%,var(--acid) 62%,var(--acid) 96%,transparent 96%);}
+  .lv-tag{margin-top:12px;font-size:14.5px;color:#3B3B31;}
+  .score-line{margin-top:26px;display:flex;align-items:baseline;gap:9px;}
+  .score-line .num{font-size:42px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;}
+  .score-line .of{font-size:12.5px;color:var(--muted);letter-spacing:.1em;}
+  .gauge{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--ink);margin-top:16px;}
+  .gauge .cell{border-right:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:10px 2px;text-align:center;}
+  .gauge .cell:last-child{border-right:0;}
+  .gauge .cell span{font-size:11px;letter-spacing:.1em;color:#94917F;}
+  .gauge .cell.on{background:var(--acid);}
+  .gauge .cell.on span{color:var(--ink);font-weight:700;}
+  .gauge-note{margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:.06em;}
+  .sec{margin-top:30px;border-left:3px solid var(--ink);padding:2px 0 2px 16px;}
+  .sec h3{font-size:11.5px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin-bottom:7px;}
+  .sec p{font-size:15.5px;line-height:1.9;}
+  .sec.rx{border-left-color:var(--warn);}
+  .sec.rx h3{color:var(--warn);}
+  .stamp{margin:40px auto 0;width:max-content;border:2px dashed var(--warn);color:var(--warn);padding:9px 20px;transform:rotate(-3deg);text-align:center;}
+  .stamp span{display:block;font-size:11px;letter-spacing:.24em;font-weight:700;line-height:1.7;}
+  .stamp span:last-child{font-size:9px;letter-spacing:.18em;opacity:.8;}
+  .result-foot{margin-top:34px;text-align:center;}
+
+  @media (max-width:520px){
+    .sheet{box-shadow:7px 7px 0 rgba(22,23,15,.14);}
+    .opt{font-size:14.5px;padding:13px;}
+    .gauge .cell span{font-size:10px;letter-spacing:.04em;}
+    .foot{flex-direction:column;align-items:flex-start;gap:6px;}
+    .hint{text-align:left;}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="sheet" id="app"></section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUIZ = [
+    {
+      scene:"通勤",
+      q:"早高峰地铁，你被挤成一张 A4 纸。此刻脑子里转的是：",
+      a:[
+        {t:"这首歌听完就到站了，我还有救",s:0},
+        {t:"今天要不要点杯咖啡犒劳自己，勉强算工伤",s:1},
+        {t:"到公司先把椅子调低两厘米，姿势决定心态",s:2},
+        {t:"一只手扶杆，另一只手在回“好的，我马上处理”",s:3}
+      ]
+    },
+    {
+      scene:"回消息",
+      q:"周五晚上 11 点，领导发来一句“在吗”。你的手：",
+      a:[
+        {t:"关机。明天的事明天再说，明天我也不说",s:0},
+        {t:"瞄一眼，把手机反扣在桌上，假装没看见",s:1},
+        {t:"秒回“在的”，然后开始紧张他下一句要什么",s:2},
+        {t:"已经在打“领导您说”，顺手把方案框架想好了",s:3}
+      ]
+    },
+    {
+      scene:"回消息",
+      q:"群里有人发“收到请回复”，而你根本不知道收到什么。你：",
+      a:[
+        {t:"不回。这个群是干嘛的我都不知道",s:0},
+        {t:"跟着发一个“收到”，反正大家都在发",s:1},
+        {t:"往上翻 200 条，试图搞清楚发生了什么",s:2},
+        {t:"翻完还补一句“我这边同步一下进度”，其实没有进度",s:3}
+      ]
+    },
+    {
+      scene:"开会",
+      q:"一个两小时的会，全程没有结论。你在干嘛：",
+      a:[
+        {t:"在纸上画会议室平面图，标注逃生路线",s:0},
+        {t:"开着会，偷偷改自己的周报",s:1},
+        {t:"认真记笔记，记完发现一个字都用不上",s:2},
+        {t:"主动补充发言，让领导记住你在这个会上出现过",s:3}
+      ]
+    },
+    {
+      scene:"开会",
+      q:"会前 5 分钟，你被拉进一个“简单对齐一下”的会。你：",
+      a:[
+        {t:"内心毫无波澜，反正我也不发言",s:0},
+        {t:"先问“需要我准备什么吗”，问完就后悔",s:1},
+        {t:"立刻停下手上的活，把 PPT 翻到第一页",s:2},
+        {t:"熟练打开摄像头，露出“我一直在线”的微笑",s:3}
+      ]
+    },
+    {
+      scene:"下班",
+      q:"18:00 整，你刚关电脑，有人说“耽误大家五分钟”。你：",
+      a:[
+        {t:"站起来说“我下班了”，然后真的走了",s:0},
+        {t:"电脑关了又开，脸上笑嘻嘻",s:1},
+        {t:"掏出手机默默计时，心里数着这五分钟",s:2},
+        {t:"主动说“我这边正好有个想法”，五分钟变成五十分钟",s:3}
+      ]
+    },
+    {
+      scene:"下班",
+      q:"走出公司大楼那一刻，你最先做的事是：",
+      a:[
+        {t:"深吸一口气，感觉自己活过来了",s:0},
+        {t:"看一眼时间，算今天亏了几个小时",s:1},
+        {t:"打开手机，把没回的消息清掉",s:2},
+        {t:"给同事发“刚那个事我再想想”，人已经在地铁上了",s:3}
+      ]
+    },
+    {
+      scene:"周末",
+      q:"周六早上 7 点，你自然醒了。第一件事：",
+      a:[
+        {t:"翻身继续睡，睡到中午，理直气壮",s:0},
+        {t:"躺着刷手机刷到 10 点，边刷边觉得自己很废",s:1},
+        {t:"想到周一要交的东西，睡不回去了",s:2},
+        {t:"起床开电脑，“反正闲着，先把那个表弄了”",s:3}
+      ]
+    },
+    {
+      scene:"周末",
+      q:"周日晚上 10 点，工作群有人 @ 你，说明天早上要用。你：",
+      a:[
+        {t:"明天的事明天说，今晚我是我",s:0},
+        {t:"回一句“我明早处理”，然后一晚上没睡踏实",s:1},
+        {t:"打开电脑，边骂边做",s:2},
+        {t:"已经做完了，格式也顺手调好，再配一句“提前弄好了”",s:3}
+      ]
+    },
+    {
+      scene:"周末",
+      q:"周日下午，你刷到同事发的“周末也在加班”朋友圈。你：",
+      a:[
+        {t:"划走，跟我没关系",s:0},
+        {t:"点个赞，心里有点复杂",s:1},
+        {t:"想评论“辛苦了”，打完又删了",s:2},
+        {t:"打开电脑看看自己那摊活儿，怕明天显得不努力",s:3}
+      ]
+    }
+  ];
+
+  var LEVELS = [
+    {
+      name:"清新实习生", short:"清新", min:0, max:6,
+      tag:"身上有种危险的气味，叫人味儿。",
+      desc:"你身上还留着一种危险的气味，叫人味儿。下班就下班，周末就周末，领导的消息对你来说只是消息，不是圣旨。同事说你还没被社会毒打，语气里其实有点羡慕。保持住——这份清新的保质期不长，但很贵。",
+      rx:"今晚下班后把手机调成静音，去做一件完全没用的事——散步、看云、打两把游戏。别发朋友圈，一发就变成 KPI。"
+    },
+    {
+      name:"轻度班味", short:"轻度", min:7, max:12,
+      tag:"刚打底，凑近了还闻得出是个人。",
+      desc:"你学会了在群里跟“收到”，也学会了在会上点头，但心里还住着一个小人，一直在小声喊“这不合理”。你会下班后回一两条消息，然后安慰自己“就这一次”。班味刚打了个底，凑近点，还闻得出人味。",
+      rx:"给自己定一条“消息宵禁”：晚上九点后不回非紧急的工作消息，第二天早上统一处理。第一次会很慌，第三次就上瘾。"
+    },
+    {
+      name:"班味中期", short:"中期", min:13, max:18,
+      tag:"恭喜，你已经闻不见自己身上的味儿了。",
+      desc:"你能一边骂“这破公司”一边把活干得漂亮，能在地铁上改 PPT，能在周末想起周一要交的那张表。手机二十四小时为工作待命，腰椎开始不太待命。班味已经渗进衣服纤维，洗一次只能淡三天。",
+      rx:"每周留出半天什么都不干：不补进度、不回消息、不看工作群。班味是长期泡出来的，只能靠断供慢慢稀释。"
+    },
+    {
+      name:"班味腌入味", short:"入味", min:19, max:24,
+      tag:"“靠谱”两个字，你听着像夸奖，其实是病历。",
+      desc:"你已经不是在上班，是上班成精。主动补位、主动发言、主动在群里同步进度，连被窝里都在想方案。同事夸你“靠谱”，你听着像夸奖，其实是病历。你的休息日，只是换个离公司远一点的地方办公。",
+      rx:"这周挑一天，把电脑真的留在公司，不带回家。回家后你会不知道该干嘛——那个慌，就是你要的药。"
+    },
+    {
+      name:"班味本体", short:"本体", min:25, max:30,
+      tag:"不是工作绑架了你，是你自愿入赘。",
+      desc:"不用测了，你就是班味本身。你出现在哪个群，哪个群就开始加班；你说“随便聊聊”，大家就开始准备材料。“我马上处理”成了口头禅，深夜的工位坐成了家。不是工作绑架了你，是你自愿入赘，还自带嫁妆。",
+      rx:"请一天假，什么都不做，并且不许“顺便”处理任何事。如果这天你还能忍住不点开工作群，就还有救；忍不住，就再请一天。"
+    }
+  ];
+
+  var app = document.getElementById("app");
+  var state = { view:"cover", i:0, answers:new Array(QUIZ.length).fill(-1) };
+  var locked = false;
+
+  function coverView(){
+    return '' +
+      '<div class="head-row"><span class="kicker">OFFICE ODOR TEST / 职场气味检测</span><span class="rep-no">SECRET</span></div>' +
+      '<h1>班味浓度<br><em>检测报告</em></h1>' +
+      '<p class="sub">10 道题，测出你被职场腌到了第几层。<br>不测不知道，一测发现自己已经入味三分。</p>' +
+      '<div class="meta"><span>10 道题</span><span>约 2 分钟</span><span>5 档结果</span><span>无需登录</span></div>' +
+      '<button class="btn" data-act="start">开始检测</button>' +
+      '<p class="note">建议在摸鱼时间完成，反正你也不会认真上班。<br>本测试仅供娱乐，不构成职业建议或心理诊断。测出来的浓度不代表你的价值，只代表你最近有多想下班。</p>';
+  }
+
+  function quizView(){
+    var q = QUIZ[state.i];
+    var cur = state.answers[state.i];
+    var pct = Math.round(state.i / QUIZ.length * 100);
+    var opts = q.a.map(function(o, k){
+      var picked = (cur === o.s) ? " picked" : "";
+      return '<button class="opt' + picked + '" data-act="pick" data-s="' + o.s + '">' +
+             '<b>' + "ABCD"[k] + '</b><span>' + o.t + '</span></button>';
+    }).join("");
+    return '' +
+      '<div class="bar"><span class="qno">第 ' + String(state.i + 1).padStart(2, "0") + ' / 10 题</span>' +
+      '<span class="scenetag">场景 · ' + q.scene + '</span></div>' +
+      '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+      '<h2 class="q">' + q.q + '</h2>' +
+      '<div class="opts">' + opts + '</div>' +
+      '<div class="foot">' +
+        '<button class="back" data-act="back">' + (state.i > 0 ? "← 上一题" : "&nbsp;") + '</button>' +
+        '<span class="hint">选最像你的那个，别选最像你想成为的那个</span>' +
+      '</div>';
+  }
+
+  function resultView(){
+    var total = state.answers.reduce(function(a, b){ return a + Math.max(0, b); }, 0);
+    var lv = LEVELS[LEVELS.length - 1];
+    var idx = LEVELS.length - 1;
+    for (var k = 0; k < LEVELS.length; k++){
+      if (total >= LEVELS[k].min && total <= LEVELS[k].max){ lv = LEVELS[k]; idx = k; break; }
+    }
+    var cells = LEVELS.map(function(l, i){
+      return '<div class="cell' + (i === idx ? " on" : "") + '"><span>' + l.short + '</span></div>';
+    }).join("");
+    return '' +
+      '<div class="head-row"><span class="kicker">检测结果 / CONCENTRATION REPORT</span><span class="rep-no">NO.2026-1203</span></div>' +
+      '<p class="lv-label">你的班味浓度</p>' +
+      '<div class="lv-name"><span>' + lv.name + '</span></div>' +
+      '<p class="lv-tag">' + lv.tag + '</p>' +
+      '<div class="score-line"><span class="num">' + total + '</span><span class="of">/ 30 分</span></div>' +
+      '<div class="gauge">' + cells + '</div>' +
+      '<p class="gauge-note">第 ' + (idx + 1) + ' 档 / 共 5 档 · 区间 ' + lv.min + '–' + lv.max + ' 分</p>' +
+      '<div class="sec"><h3>浓度解读</h3><p>' + lv.desc + '</p></div>' +
+      '<div class="sec rx"><h3>去班味处方</h3><p>' + lv.rx + '</p></div>' +
+      '<div class="stamp"><span>仅供娱乐</span><span>NOT A DIAGNOSIS</span></div>' +
+      '<div class="result-foot"><button class="btn ghost" data-act="again">再测一次</button></div>' +
+      '<p class="note">本测试无科学依据，无心理测量学支撑，也不打算有。<br>班味可以测，班还是要上的——但你可以少上一点。</p>';
+  }
+
+  function render(){
+    if (state.view === "cover"){ app.innerHTML = coverView(); }
+    else if (state.view === "quiz"){ app.innerHTML = quizView(); }
+    else { app.innerHTML = resultView(); }
+  }
+
+  app.addEventListener("click", function(e){
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+
+    if (act === "start"){
+      state.view = "quiz"; state.i = 0;
+      render(); window.scrollTo(0, 0);
+      return;
+    }
+
+    if (act === "pick"){
+      if (locked) return;
+      locked = true;
+      var s = parseInt(el.getAttribute("data-s"), 10);
+      state.answers[state.i] = s;
+      el.classList.add("picked");
+      window.setTimeout(function(){
+        locked = false;
+        if (state.i < QUIZ.length - 1){
+          state.i += 1;
+          render();
+        } else {
+          state.view = "result";
+          render();
+          window.scrollTo(0, 0);
+        }
+      }, 280);
+      return;
+    }
+
+    if (act === "back"){
+      if (state.i > 0){ state.i -= 1; render(); }
+      return;
+    }
+
+    if (act === "again"){
+      state.view = "cover";
+      state.i = 0;
+      state.answers = new Array(QUIZ.length).fill(-1);
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
